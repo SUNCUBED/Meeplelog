@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Session": {
+      "title": "Board Game Session",
+      "description": "A record of a board game play session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "gameTitle": { "type": "string" },
+        "date": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "expansions": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" },
+        "photos": { "type": "array", "items": { "type": "string" } },
+        "playerScores": { 
+          "type": "array", 
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "playerName": { "type": "string" },
+              "role": { "type": "string" },
+              "score": { "type": "integer" },
+              "isWinner": { "type": "boolean" },
+              "isTieBreaker": { "type": "boolean" }
+            }
+          }
+        },
+        "createdAt": { "type": "integer" },
+        "userId": { "type": "string" }
+      },
+      "required": ["id", "gameTitle", "date", "playerScores", "userId"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Basic profile for the board gamer.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "integer" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "User specific game sessions"
+    },
+    "/users/{userId}/profile": {
+      "schema": "UserProfile",
+      "description": "User specific profile settings"
+    }
+  }
+}
